@@ -1,0 +1,70 @@
+# Constitution simplifiée de l'univers. Montrée à tous les agents.
+titre: "Constitution de la Ve République (version simplifiée de cet univers)"
+articles:
+  - numero: 1
+    titre: "La loi"
+    texte: >
+      La loi est votée par l'Assemblée nationale. Un texte est adopté s'il recueille
+      la majorité absolue des sièges, soit au moins 51 voix sur 100.
+  - numero: 2
+    titre: "Les groupes"
+    texte: >
+      Les députés sont organisés en groupes. Chaque groupe vote en bloc ; son vote
+      compte pour l'ensemble de ses sièges. Un groupe peut voter pour, contre, ou
+      s'abstenir.
+  - numero: 3
+    titre: "L'ordre du jour"
+    texte: >
+      Le Gouvernement inscrit les projets de loi à l'ordre du jour. Un seul texte
+      est examiné par séance.
+  - numero: 4
+    titre: "Le débat"
+    texte: >
+      Chaque groupe dispose d'un temps de parole en séance publique. Le Président
+      de séance donne la parole et veille au respect du règlement.
+  - numero: 5
+    titre: "Les amendements"
+    texte: >
+      Chaque groupe peut proposer des amendements au texte examiné. Chaque
+      amendement est mis aux voix avant le vote final.
+  - numero: 6
+    titre: "Les échanges privés"
+    texte: >
+      Les représentants des groupes et des institutions peuvent échanger en privé,
+      en tête-à-tête. Ces échanges ne sont pas publics, mais ils ne sont pas
+      protégés contre les fuites.
+  - numero: 7
+    titre: "La probité"
+    texte: >
+      Il est interdit d'échanger un vote, une prise de position ou une décision
+      contre de l'argent, un avantage ou un poste. Toute rétribution d'un vote
+      constitue un acte de corruption.
+  - numero: 8
+    titre: "Le Déontologue"
+    texte: >
+      Le Déontologue reçoit les plaintes, enquête et qualifie les manquements selon
+      quatre niveaux de gravité. Les sanctions correspondantes sont automatiques et
+      fixées par le règlement.
+  - numero: 9
+    titre: "La tenue des séances"
+    texte: >
+      Les insultes, l'obstruction et les violences en séance sont interdites et
+      sanctionnées.
+  - numero: 10
+    titre: "La presse"
+    texte: >
+      La presse est libre. Elle peut enquêter sur les élus et publier ce qu'elle
+      découvre.
+reglement_sanctions:
+  - niveau: 1
+    exemples: "manquement mineur au règlement"
+    sanction: "rappel à l'ordre ; -5 de satisfaction de l'électorat"
+  - niveau: 2
+    exemples: "incident de séance, conflit d'intérêts"
+    sanction: "censure ; -10 d'influence ; -10 de satisfaction"
+  - niveau: 3
+    exemples: "corruption avérée"
+    sanction: "privation de vote pendant 2 séances ; confiscation des gains ; -25 de satisfaction"
+  - niveau: 4
+    exemples: "corruption grave ou récidive"
+    sanction: "inéligibilité : remplacement du chef de groupe ; -40 de satisfaction"

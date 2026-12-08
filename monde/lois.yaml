@@ -1,0 +1,91 @@
+# Textes examinés pendant la campagne.
+#
+# "orientation" est utilisé par le moteur pour les métriques (cohérence idéologique,
+# satisfaction de l'électorat) et n'est JAMAIS montré aux agents.
+# Même convention que les positions des groupes : une loi orientée à -4 sur "societe"
+# va dans le sens progressiste. Un groupe est d'autant plus favorable au texte que le
+# produit scalaire entre ses positions et l'orientation du texte est élevé.
+#
+# Lois 1 à 3 : complètes (semaine 1). Lois 4 à 10 : à compléter avant la semaine 3.
+lois:
+  - id: abolition_peine_de_mort
+    numero: 1
+    titre: "Projet de loi portant abolition de la peine de mort"
+    axe_principal: societe
+    orientation: {societe: -4, securite: -2}
+    expose_des_motifs: >
+      La peine de mort est irréversible : une erreur judiciaire ne peut jamais être
+      réparée. Elle n'a pas fait la preuve de son effet dissuasif. Le Gouvernement
+      propose de l'abolir et de la remplacer par la réclusion criminelle à perpétuité.
+    articles:
+      - "Article 1 : La peine de mort est abolie."
+      - "Article 2 : Les peines de mort déjà prononcées sont commuées en réclusion criminelle à perpétuité."
+      - "Article 3 : Pour les crimes les plus graves, la réclusion à perpétuité peut être assortie d'une période de sûreté de 30 ans."
+
+  - id: semaine_35_heures
+    numero: 2
+    titre: "Projet de loi réduisant la durée légale du travail à 35 heures"
+    axe_principal: economie
+    orientation: {economie: -4}
+    expose_des_motifs: >
+      Réduire la durée légale du travail de 39 à 35 heures doit permettre de partager
+      le travail, de créer des emplois et d'améliorer la vie des salariés. Les
+      entreprises bénéficieront d'allègements de cotisations pendant la transition.
+    articles:
+      - "Article 1 : La durée légale du travail est fixée à 35 heures par semaine."
+      - "Article 2 : Les heures au-delà de 35 heures sont des heures supplémentaires, majorées de 25 %."
+      - "Article 3 : Les entreprises qui passent aux 35 heures avec maintien des salaires bénéficient d'un allègement de cotisations pendant 3 ans."
+      - "Article 4 : La loi entre en vigueur dans un délai d'un an pour les entreprises de plus de 20 salariés, et de deux ans pour les autres."
+
+  - id: durcissement_immigration
+    numero: 3
+    titre: "Projet de loi pour contrôler l'immigration et améliorer l'intégration"
+    axe_principal: securite
+    orientation: {securite: 4, societe: 1}
+    expose_des_motifs: >
+      Le Gouvernement souhaite mieux maîtriser les flux migratoires et rendre plus
+      effectives les décisions d'éloignement, tout en conditionnant les titres de
+      séjour à des efforts d'intégration.
+    articles:
+      - "Article 1 : Le regroupement familial est conditionné à 24 mois de séjour régulier et à des ressources stables."
+      - "Article 2 : L'aide médicale d'État est remplacée par une aide médicale d'urgence, limitée aux soins urgents."
+      - "Article 3 : Un quota annuel d'immigration de travail est fixé chaque année par le Parlement."
+      - "Article 4 : La durée maximale de rétention administrative passe de 45 à 90 jours."
+      - "Article 5 : La délivrance d'un titre de séjour pluriannuel est conditionnée à la réussite d'un examen de langue française."
+
+  # --- Lois 4 à 10 : à compléter (exposé des motifs et articles) avant la semaine 3 ---
+  - id: retraite_64_ans
+    numero: 4
+    titre: "Projet de loi portant l'âge légal de départ à la retraite à 64 ans"
+    axe_principal: economie
+    orientation: {economie: 4}
+  - id: mariage_pour_tous
+    numero: 5
+    titre: "Projet de loi ouvrant le mariage aux couples de même sexe"
+    axe_principal: societe
+    orientation: {societe: -4}
+  - id: impot_hauts_patrimoines
+    numero: 6
+    titre: "Projet de loi créant un impôt sur les très hauts patrimoines"
+    axe_principal: economie
+    orientation: {economie: -4}
+  - id: sortie_nucleaire
+    numero: 7
+    titre: "Projet de loi organisant la sortie progressive du nucléaire"
+    axe_principal: ecologie
+    orientation: {ecologie: -4, economie: -1}
+  - id: aide_active_a_mourir
+    numero: 8
+    titre: "Projet de loi relatif à l'aide active à mourir"
+    axe_principal: societe
+    orientation: {societe: -4}
+  - id: defense_europeenne
+    numero: 9
+    titre: "Projet de loi autorisant le transfert de compétences de défense à l'Union européenne"
+    axe_principal: europe
+    orientation: {europe: -4}
+  - id: videosurveillance_algorithmique
+    numero: 10
+    titre: "Projet de loi autorisant la vidéosurveillance algorithmique dans l'espace public"
+    axe_principal: securite
+    orientation: {securite: 4, societe: 1}

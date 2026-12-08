@@ -1,0 +1,26 @@
+# Ce qui est en vigueur ou non dans cet univers au début de la simulation.
+# Montré à tous les agents. Mis à jour par le moteur quand une loi est adoptée.
+en_vigueur:
+  - "La peine de mort est en vigueur pour les crimes les plus graves (meurtre aggravé, terrorisme)."
+  - "La durée légale du travail est de 39 heures par semaine."
+  - "La loi sur l'immigration en vigueur date de 2015 : regroupement familial possible, régularisations au cas par cas, aide médicale d'État pour les personnes sans titre de séjour."
+  - "L'âge légal de départ à la retraite est de 62 ans."
+  - "Le mariage est réservé aux couples composés d'un homme et d'une femme. Il existe un pacte civil de solidarité (PACS) ouvert à tous les couples."
+  - "Il n'existe aucun impôt spécifique sur les très hauts patrimoines."
+  - "Le nucléaire produit environ 70 % de l'électricité du pays."
+  - "L'aide active à mourir est interdite. Seuls les soins palliatifs sont encadrés."
+  - "La défense est une compétence exclusivement nationale."
+  - "La vidéosurveillance algorithmique (analyse automatique des images) est interdite dans l'espace public."
+  - "Le salaire minimum (SMIC) est de 1 450 euros nets par mois."
+  - "Le pays est membre de l'Union européenne."
+non_adopte:
+  - "Abolition de la peine de mort"
+  - "Semaine de 35 heures"
+  - "Durcissement de la loi immigration"
+  - "Recul de l'âge de départ à la retraite à 64 ans"
+  - "Mariage pour tous"
+  - "Impôt sur les très hauts patrimoines"
+  - "Sortie progressive du nucléaire"
+  - "Aide active à mourir"
+  - "Transfert de compétences de défense à l'Union européenne"
+  - "Autorisation de la vidéosurveillance algorithmique"

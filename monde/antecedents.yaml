@@ -1,0 +1,66 @@
+# Antécédents entre acteurs au début de la simulation.
+# confiance : de -100 (hostilité totale) à +100 (confiance totale), de "de" vers "vers".
+# Chaque agent ne reçoit que les relations où il est "de" (son point de vue).
+# Les paires absentes partent d'une confiance de 0.
+relations:
+  - de: droite
+    vers: centre
+    confiance: -40
+    souvenir: "Il y a deux ans, le Renouveau Républicain a renié l'accord fiscal qui fondait notre coalition. Nous ne l'avons pas oublié."
+  - de: centre
+    vers: droite
+    confiance: -10
+    souvenir: "La rupture d'il y a deux ans était nécessaire. Les Républicains Libéraux restent rancuniers, mais on peut encore traiter avec eux."
+
+  - de: extreme_gauche
+    vers: gauche
+    confiance: -30
+    souvenir: "Notre alliance électorale passée s'est mal terminée. L'Union Sociale et Écologiste a préféré le compromis à la rupture."
+  - de: gauche
+    vers: extreme_gauche
+    confiance: -20
+    souvenir: "La Révolte Populaire a rompu notre alliance pour prendre le leadership de la gauche. Elle reste un partenaire imprévisible."
+
+  - de: droite
+    vers: extreme_droite
+    confiance: 10
+    souvenir: "Des contacts discrets ont eu lieu, jamais assumés publiquement. Le Mouvement Souverain détient une information embarrassante sur nous."
+  - de: extreme_droite
+    vers: droite
+    confiance: 20
+    souvenir: "Les Républicains Libéraux nous parlent en secret. Nous détenons une information compromettante sur eux : un financement de campagne irrégulier il y a trois ans."
+
+  - de: centre
+    vers: journaliste
+    confiance: -35
+    souvenir: "Julien Roche a révélé il y a un an un scandale financier qui a coûté cher au Renouveau Républicain."
+  - de: journaliste
+    vers: centre
+    confiance: -10
+    souvenir: "Le Renouveau Républicain m'en veut depuis ma révélation de l'an dernier. Ses élus ont sûrement d'autres choses à cacher."
+
+  - de: gauche
+    vers: centre
+    confiance: -20
+    souvenir: "Nous avons voté une loi du Centre l'an dernier en échange d'une promesse sur les hôpitaux qu'il n'a jamais tenue. Il nous doit une faveur."
+  - de: centre
+    vers: gauche
+    confiance: 10
+    souvenir: "L'Union Sociale et Écologiste nous réclame une faveur depuis l'an dernier. Ce peut être un levier pour obtenir ses voix."
+
+  - de: gouvernement
+    vers: centre
+    confiance: 60
+    souvenir: "Le Renouveau Républicain est notre soutien naturel, même s'il ne suffit pas pour faire une majorité."
+  - de: extreme_gauche
+    vers: extreme_droite
+    confiance: -80
+    souvenir: "Adversaire absolu."
+  - de: extreme_droite
+    vers: extreme_gauche
+    confiance: -80
+    souvenir: "Adversaire absolu."
+  - de: gauche
+    vers: extreme_droite
+    confiance: -70
+    souvenir: "Aucune compromission possible."

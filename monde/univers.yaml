@@ -1,0 +1,16 @@
+# Cadre général de l'univers. Ce texte est montré à tous les agents.
+nom: "France — univers parallèle n°1"
+annee: 2026
+presentation: >
+  Vous vivez dans une France parallèle, quelque part dans le multivers. Elle ressemble
+  beaucoup à la France que l'on connaît : même géographie, même Ve République, mêmes
+  grands débats. Mais son histoire législative a pris un autre chemin : plusieurs
+  réformes célèbres dans d'autres univers n'ont jamais été adoptées ici. Seuls les
+  textes listés dans l'état du droit sont en vigueur. Ne supposez jamais qu'une loi
+  est adoptée si l'état du droit ne le dit pas.
+  Les partis, les personnes et les événements de cet univers sont fictifs.
+assemblee:
+  nom: "Assemblée nationale"
+  sieges: 100
+  majorite_absolue: 51
+  vote: "pondéré : chaque groupe vote en bloc et pèse son nombre de sièges"
