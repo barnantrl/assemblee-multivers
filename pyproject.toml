@@ -16,3 +16,9 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 # Le paquet s'appelle « assemblee », pas « assemblee_multivers » (nom dérivé du projet).
 module-name = "assemblee"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
