@@ -1,0 +1,24 @@
+# Services locaux. Pour l'instant : Postgres 17 + pgvector.
+# Les identifiants viennent de .env (voir .env.example), avec des valeurs par défaut pour le dev.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: assemblee-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-assemblee}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-assemblee}
+      POSTGRES_DB: ${POSTGRES_DB:-assemblee}
+    ports:
+      # Exposé seulement sur la machine locale.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-assemblee} -d ${POSTGRES_DB:-assemblee}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

@@ -1,7 +1,7 @@
 [project]
 name = "assemblee-multivers"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simulation multi-agents de l'Assemblée nationale d'une France parallèle"
 readme = "README.md"
 authors = [
     { name = "barnantrl", email = "barnabe.naturel@gmail.com" }
@@ -9,9 +9,10 @@ authors = [
 requires-python = ">=3.12"
 dependencies = []
 
-[project.scripts]
-assemblee-multivers = "assemblee_multivers:main"
-
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Le paquet s'appelle « assemblee », pas « assemblee_multivers » (nom dérivé du projet).
+module-name = "assemblee"
