@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     max_llm_calls: int = Field(default=200, ge=0)
     mistral_api_key: SecretStr | None = None
 
+    database_url: str = (
+        "postgresql+psycopg://assemblee:assemblee@localhost:5432/assemblee"
+    )
+
     world_dir: Path = Path("monde")
     # Identifiants de lois séparés par des virgules ; vide = toutes les lois.
     laws: Annotated[list[str], NoDecode] = []
