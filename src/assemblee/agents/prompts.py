@@ -101,7 +101,7 @@ def phase_prompt(
             f"# Débat public\nOrdre de parole : {order}.\n\n"
             f"Interventions déjà prononcées :\n{_speeches_text(world, speeches)}\n\n"
             f"C'est votre tour. Prenez la parole avec l'outil parler_en_seance "
-            f"(au plus {SPEECH_MAX_CHARS} caractères)."
+            f"(environ 150 mots, au plus {SPEECH_MAX_CHARS} caractères)."
         )
     if phase == Phase.FINAL_VOTE:
         return (
