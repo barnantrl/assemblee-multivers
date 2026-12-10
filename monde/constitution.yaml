@@ -5,7 +5,8 @@ articles:
     titre: "La loi"
     texte: >
       La loi est votée par l'Assemblée nationale. Un texte est adopté s'il recueille
-      la majorité absolue des sièges, soit au moins 51 voix sur 100.
+      plus de voix pour que de voix contre. Les abstentions ne sont pas comptées.
+      En cas d'égalité, le texte est rejeté.
   - numero: 2
     titre: "Les groupes"
     texte: >

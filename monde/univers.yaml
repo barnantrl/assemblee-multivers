@@ -12,5 +12,5 @@ presentation: >
 assemblee:
   nom: "Assemblée nationale"
   sieges: 100
-  majorite_absolue: 51
-  vote: "pondéré : chaque groupe vote en bloc et pèse son nombre de sièges"
+  regle_adoption: "majorité des suffrages exprimés : un texte est adopté s'il y a plus de voix pour que de voix contre ; les abstentions ne comptent pas ; l'égalité vaut rejet"
+  vote: "pondéré : chaque groupe vote en bloc (pour, contre ou abstention) et pèse son nombre de sièges"
