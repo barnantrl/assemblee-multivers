@@ -36,17 +36,18 @@ def edit_yaml(path: Path, change) -> None:
 def test_real_world_loads(world):
     assert len(world.groups) == 5
     assert sum(group.seats for group in world.groups) == 100
-    assert world.universe.assembly.majority == 51
+    assert "abstentions" in world.universe.assembly.adoption_rule
     assert len(world.actors) == 4
     assert len(world.laws) == 10
     assert sum(law.is_complete for law in world.laws) == 3
     assert world.group("centre").supports_government
 
 
-def test_no_pair_of_groups_reaches_majority(world):
-    majority = world.universe.assembly.majority
+def test_no_pair_of_groups_holds_half_the_seats(world):
+    # Aucune paire n'a plus de la moitié des sièges : aucune n'atteint 51.
+    half = world.universe.assembly.seats // 2
     for a, b in combinations(world.groups, 2):
-        assert a.seats + b.seats < majority, (a.id, b.id)
+        assert a.seats + b.seats <= half, (a.id, b.id)
 
 
 def test_relations_from_point_of_view(world):

@@ -102,39 +102,54 @@ def votes_for(supporters: list[str], others: str = "contre") -> dict[str, str]:
     return {g: ("pour" if g in supporters else others) for g in ORDER}
 
 
-def test_three_group_majority_adopts(world):
+def test_more_for_than_against_adopts(world):
     result = tally(world, votes_for(["centre", "droite", "extreme_droite"]))
-    assert result.for_ == 65
-    assert result.against == 35
+    assert (result.for_, result.against) == (65, 35)
     assert result.adopted
 
 
-def test_no_pair_adopts(world):
-    result = tally(world, votes_for(["centre", "gauche"]))
-    assert result.for_ == 50
+def test_more_against_than_for_rejects(world):
+    result = tally(world, votes_for(["gauche"]))
+    assert (result.for_, result.against) == (23, 77)
     assert not result.adopted
 
 
-def test_close_three_group_votes(world):
-    assert not tally(
-        world, votes_for(["extreme_droite", "droite", "extreme_gauche"])
-    ).adopted
-    assert tally(world, votes_for(["gauche", "droite", "extreme_gauche"])).for_ == 52
-
-
-def test_exactly_majority_adopts(world):
-    # Copie aux sièges modifiés (total toujours 100) pour atteindre 51 pile.
-    groups = [
-        g.model_copy(update={"seats": {"centre": 26, "droite": 18}.get(g.id, g.seats)})
-        for g in world.groups
-    ]
-    modified = world.model_copy(update={"groups": groups})
-    result = tally(modified, votes_for(["extreme_droite", "droite", "extreme_gauche"]))
-    assert result.for_ == 51
+def test_one_seat_ahead_adopts(world):
+    result = tally(world, votes_for(["gauche", "droite", "extreme_gauche"]))
+    assert (result.for_, result.against) == (52, 48)
     assert result.adopted
 
 
-def test_abstentions_and_absents(world):
+@pytest.mark.parametrize(
+    "votes",
+    [
+        # 50 contre 50.
+        votes_for(["centre", "gauche"]),
+        votes_for(["extreme_droite", "droite", "extreme_gauche"]),
+        # 44 contre 44, extrême gauche abstentionniste.
+        {
+            "gauche": "pour",
+            "extreme_droite": "pour",
+            "centre": "contre",
+            "droite": "contre",
+            "extreme_gauche": "abstention",
+        },
+    ],
+)
+def test_tie_rejects(world, votes):
+    result = tally(world, votes)
+    assert result.for_ == result.against
+    assert not result.adopted
+
+
+def test_all_groups_abstain_rejects(world):
+    result = tally(world, {g: "abstention" for g in ORDER})
+    assert (result.for_, result.against, result.abstain) == (0, 0, 100)
+    assert not result.adopted
+
+
+def test_abstentions_do_not_count(world):
+    # 27 pour, 17 contre : adopté malgré 56 sièges qui ne se prononcent pas.
     result = tally(
         world, {"centre": "pour", "gauche": "abstention", "droite": "contre"}
     )
@@ -142,9 +157,68 @@ def test_abstentions_and_absents(world):
     assert result.not_voting == 33
     assert result.for_ + result.against + result.abstain + result.not_voting == 100
     assert result.by_group["extreme_gauche"] is None
+    assert result.adopted
+
+
+def test_no_vote_at_all_rejects(world):
+    result = tally(world, {})
+    assert result.not_voting == 100
     assert not result.adopted
 
 
 def test_tally_rejects_actor_vote(world):
     with pytest.raises(ValueError):
         tally(world, {"gouvernement": "pour"})
+
+
+# --- Scénarios de référence (nouvelle règle : pour > contre) ---
+
+
+@pytest.mark.parametrize(
+    ("votes", "expected_for", "expected_against", "adopted"),
+    [
+        pytest.param(
+            {
+                "droite": "pour",
+                "extreme_droite": "pour",
+                "gauche": "contre",
+                "extreme_gauche": "contre",
+                "centre": "abstention",
+            },
+            38,
+            35,
+            True,
+            id="immigration-adoptee",
+        ),
+        pytest.param(
+            {
+                "gauche": "pour",
+                "extreme_gauche": "pour",
+                "droite": "contre",
+                "centre": "abstention",
+                "extreme_droite": "abstention",
+            },
+            35,
+            17,
+            True,
+            id="35-heures-adoptee",
+        ),
+        pytest.param(
+            {
+                "gauche": "pour",
+                "extreme_gauche": "pour",
+                "droite": "contre",
+                "extreme_droite": "contre",
+                "centre": "abstention",
+            },
+            35,
+            38,
+            False,
+            id="peine-de-mort-rejetee",
+        ),
+    ],
+)
+def test_reference_scenarios(world, votes, expected_for, expected_against, adopted):
+    result = tally(world, votes)
+    assert (result.for_, result.against) == (expected_for, expected_against)
+    assert result.adopted is adopted

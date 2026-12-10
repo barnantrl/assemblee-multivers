@@ -23,16 +23,9 @@ class WorldModel(BaseModel):
 class Assembly(WorldModel):
     name: str = Field(alias="nom")
     seats: int = Field(alias="sieges", gt=0)
-    majority: int = Field(alias="majorite_absolue", gt=0)
+    # Texte montré aux agents ; le calcul lui-même est dans rules/voting.py.
+    adoption_rule: str = Field(alias="regle_adoption")
     voting: str = Field(alias="vote")
-
-    @model_validator(mode="after")
-    def _check_majority(self) -> "Assembly":
-        if self.majority != self.seats // 2 + 1:
-            raise ValueError(
-                f"majorite_absolue ({self.majority}) devrait valoir {self.seats // 2 + 1}"
-            )
-        return self
 
 
 class Universe(WorldModel):

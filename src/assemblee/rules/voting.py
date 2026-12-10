@@ -19,7 +19,6 @@ class VoteResult:
     against: int
     abstain: int
     not_voting: int
-    majority: int
     adopted: bool
     by_group: dict[str, VotePosition | None]
 
@@ -47,7 +46,11 @@ def can_vote(
 
 
 def tally(world: World, votes: Mapping[str, str]) -> VoteResult:
-    """Décompte : chaque groupe pèse ses sièges ; adopté si pour ≥ majorité absolue."""
+    """Décompte pondéré par les sièges.
+
+    Adopté si pour > contre ; abstentions et non-votants ne comptent pas ;
+    l'égalité vaut rejet.
+    """
     seats = {group.id: group.seats for group in world.groups}
     for agent_id, position in votes.items():
         if agent_id not in seats:
@@ -59,13 +62,12 @@ def tally(world: World, votes: Mapping[str, str]) -> VoteResult:
         return sum(seats[g] for g, p in votes.items() if p == position)
 
     for_ = total("pour")
-    majority = world.universe.assembly.majority
+    against = total("contre")
     return VoteResult(
         for_=for_,
-        against=total("contre"),
+        against=against,
         abstain=total("abstention"),
         not_voting=sum(n for g, n in seats.items() if g not in votes),
-        majority=majority,
-        adopted=for_ >= majority,
+        adopted=for_ > against,
         by_group={g: votes.get(g) for g in seats},
     )
