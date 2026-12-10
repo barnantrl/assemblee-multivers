@@ -62,8 +62,12 @@ def main() -> int:
         status = 1
 
     events = log.read(settings.universe_id, session_id=run.session_id)
+    # Le compte rendu, coût compris, est relu depuis le journal.
     print(session_report(world, events))
-    print(f"\nSéance {run.session_id} · {run.tracker.summary()}")
+    print(f"\nSéance {run.session_id}")
+    print(
+        f"Pour la relire : uv run python scripts/show_session.py --seance {run.session_id}"
+    )
     return status
 
 

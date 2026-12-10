@@ -69,6 +69,16 @@ class UsageTracker(BaseCallbackHandler):
         ) / 1_000_000
         return usd * USD_TO_EUR
 
+    def usage(self) -> dict[str, Any]:
+        """Appels, tokens et coût estimé, à écrire au journal."""
+        return {
+            "model": self.model,
+            "calls": self.calls,
+            "input_tokens": self.input_tokens,
+            "output_tokens": self.output_tokens,
+            "cost_eur": self.estimated_cost_eur(),
+        }
+
     def summary(self) -> str:
         """Résumé court pour la fin de séance."""
         cost = self.estimated_cost_eur()

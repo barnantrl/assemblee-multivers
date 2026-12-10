@@ -23,6 +23,7 @@ class EventType(StrEnum):
     VOTE = "vote"
     VOTE_RESULT = "vote_result"
     ACTION_REFUSED = "action_refused"
+    SESSION_COST = "session_cost"
 
 
 class NewEvent(BaseModel):

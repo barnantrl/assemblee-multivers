@@ -9,10 +9,12 @@ from typing import Any
 from langchain_core.messages import AIMessage
 
 from assemblee.config import Settings
+from assemblee.events.log import EventType, NewEvent
 from assemblee.graph.deps import EventSink, SessionDeps
 from assemblee.graph.session import build_session_graph
 from assemblee.graph.state import SessionState, initial_state
 from assemblee.llm import UsageTracker, make_chat_model
+from assemblee.rules import Phase
 from assemblee.world import World
 
 
@@ -76,9 +78,22 @@ def run_session(
         event_log=event_log,
     )
     graph = build_session_graph(deps)
-    run.state = graph.invoke(
-        initial_state(settings.universe_id, run.session_id, law_id)
-    )
+    try:
+        run.state = graph.invoke(
+            initial_state(settings.universe_id, run.session_id, law_id)
+        )
+    finally:
+        # Le coût est écrit même si la séance s'arrête en route (plafond atteint).
+        event_log.append(
+            NewEvent(
+                universe_id=settings.universe_id,
+                session_id=run.session_id,
+                phase=Phase.RESULT if run.state else "interrupted",
+                event_type=EventType.SESSION_COST,
+                actor="engine",
+                content=run.tracker.usage(),
+            )
+        )
     return run
 
 

@@ -65,4 +65,41 @@ def session_report(world: World, events: Sequence[Event]) -> str:
         lines += ["", "## Résultat", counts, f"La loi est {verdict}."]
     if not by_type.get(EventType.VOTE_RESULT):
         lines += ["", "Séance interrompue avant le résultat."]
+    for event in by_type.get(EventType.SESSION_COST, []):
+        lines += ["", f"Coût : {format_usage(event.content)}"]
     return "\n".join(lines)
+
+
+def format_usage(usage: dict) -> str:
+    """Appels, tokens et coût estimé, sur une ligne."""
+    cost = usage["cost_eur"]
+    cost_text = "inconnu" if cost is None else f"{cost:.4f} €"
+    return (
+        f"{usage['calls']} appels LLM ({usage['model']}), "
+        f"{usage['input_tokens']} tokens en entrée, {usage['output_tokens']} en sortie, "
+        f"coût estimé : {cost_text}"
+    )
+
+
+def sessions_overview(events: Sequence[Event]) -> str:
+    """Liste des séances d'un univers : identifiant, date, loi, résultat, coût."""
+    sessions: dict[str, dict] = {}
+    for event in events:
+        info = sessions.setdefault(
+            event.session_id, {"start": event.created_at, "title": "?"}
+        )
+        if event.event_type == EventType.LAW_TABLED:
+            info["title"] = event.content["title"]
+        elif event.event_type == EventType.VOTE_RESULT:
+            info["result"] = "adoptée" if event.content["adopted"] else "rejetée"
+        elif event.event_type == EventType.SESSION_COST:
+            cost = event.content["cost_eur"]
+            cost_text = "?" if cost is None else f"{cost:.4f} €"
+            info["cost"] = f"{event.content['model']}, {cost_text}"
+    if not sessions:
+        return "Aucune séance dans le journal."
+    return "\n".join(
+        f"{session_id}  {info['start']:%Y-%m-%d %H:%M}  {info['title']}  "
+        f"[{info.get('result', 'interrompue')}, coût {info.get('cost', '?')}]"
+        for session_id, info in sessions.items()
+    )
