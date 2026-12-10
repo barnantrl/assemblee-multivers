@@ -1,5 +1,6 @@
 """Sous-graphe agent avec le faux modèle : validation, réessai, abandon, journal."""
 
+import random
 from pathlib import Path
 
 import pytest
@@ -47,7 +48,9 @@ def run_agent(world, replies, phase, agent_id="droite", callbacks=None, **sessio
     settings = Settings(_env_file=None, llm_provider="fake")
     model = make_chat_model(settings, fake_responses=replies, callbacks=callbacks)
     log = InMemoryEventLog()
-    graph = build_agent_graph(SessionDeps(world=world, model=model, event_log=log))
+    graph = build_agent_graph(
+        SessionDeps(world=world, rng=random.Random(0), model=model, event_log=log)
+    )
     state = graph.invoke(
         {"agent_id": agent_id, "phase": phase, "session": session_view(**session)}
     )
