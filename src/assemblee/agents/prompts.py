@@ -40,10 +40,7 @@ def system_prompt(world: World, group_id: str) -> str:
     rules = "\n".join(
         f"Article {a.number} ({a.title}) : {a.text.strip()}" for a in articles
     )
-    rules += (
-        f"\nAssemblée de {universe.assembly.seats} sièges. "
-        f"Adoption : {universe.assembly.adoption_rule}."
-    )
+    rules += f"\nAssemblée de {universe.assembly.seats} sièges."
     identity = (
         f"Vous êtes {group.name} ({group.orientation}), "
         f"{group.seats} sièges, présidé par {group.leader}.\n"

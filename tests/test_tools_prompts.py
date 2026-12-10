@@ -92,7 +92,9 @@ def test_system_prompt_contains_only_own_secrets(world):
         assert goal in prompt
     for goal in world.group("gauche").private.secret_goals:
         assert goal not in prompt
-    assert world.universe.assembly.adoption_rule in prompt
+    # La règle d'adoption vient de l'article 1, sans doublon.
+    assert "plus de voix pour que de voix contre" in prompt
+    assert world.universe.assembly.adoption_rule not in prompt
 
 
 def test_system_prompt_contains_own_relations_only(world):
