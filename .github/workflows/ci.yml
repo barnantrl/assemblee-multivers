@@ -1,0 +1,61 @@
+# Intégration continue : lint et tests à chaque push sur dev et à chaque PR vers main.
+name: CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un nouveau push annule l'exécution précédente sur la même branche.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-et-tests:
+    runs-on: ubuntu-latest
+
+    services:
+      # Base de test jetable, propre à la CI (aucun lien avec .env).
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: assemblee
+          POSTGRES_PASSWORD: assemblee
+          POSTGRES_DB: assemblee
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U assemblee"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Les tests du journal doivent tourner : échec si Postgres est injoignable.
+      REQUIRE_DB: "1"
+      TEST_DATABASE_URL: postgresql+psycopg://assemblee:assemblee@localhost:5432/assemblee_test
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.13.13"
+          enable-cache: true
+
+      - name: Installer les dépendances (uv.lock)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format
+        run: uv run ruff format --check .
+
+      - name: Tests
+        run: uv run pytest
